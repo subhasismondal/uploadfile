@@ -140,3 +140,13 @@ exports.findAllPublished = (req, res) => {
       });
     });
 };
+
+exports.findByCategory = (req, res) => {
+  const category = req.params.category;
+
+  StudyNotes.findAll({ where: { category } })
+    .then(data => res.json(data))
+    .catch(err => {
+      res.status(500).json({ message: "Error retrieving notes by category" });
+    });
+};
